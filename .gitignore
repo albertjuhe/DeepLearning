@@ -1,4 +1,5 @@
 .idea/
 .venv311/
+.venv/
 Lab2_Hyperparameters_ray_tuning/__pycache__/
 common/__pycache__/
