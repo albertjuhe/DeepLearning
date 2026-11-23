@@ -36,10 +36,12 @@ PyTorch (torch.nn) ofrece varias funciones de pérdida según el tipo de problem
 - TripletMarginLoss — para aprendizaje por similitud (embeddings).
 - CosineEmbeddingLoss — basada en similitud coseno entre vectores.
 
-#### En tu caso
-Como tu modelo (Net.MyModel) ya aplica LogSoftmax en la salida, NLLLoss es correcto. Si en el futuro quitas el LogSoftmax del modelo, deberías cambiar a:
+#### Mejoras posibles
+Como  (Net.MyModel) ya aplica LogSoftmax en la salida, NLLLoss es correcto. 
+Quitar  el LogSoftmax del modelo y usar CrossEntropyLoss directamente
+
 criterion = nn.CrossEntropyLoss()
-Ambas opciones dan resultados equivalentes, pero CrossEntropyLoss es más común porque es numéricamente más estable y evita tener que modificar la arquitectura del modelo.
+resultados equivalentes, pero CrossEntropyLoss es más común porque es numéricamente más estable y evita tener que modificar la arquitectura del modelo.
 
 ## Historia del model
 
