@@ -4,6 +4,13 @@ from CustomVocab  import build_vocab_from_iterator
 from CollateBatch import collate_batch
 from functools import partial
 from torch.utils.data import DataLoader
+from SentimentModel import SentimentModel
+import pytorch_lightning as pl
+import numpy as np
+import torch
+import matplotlib.pyplot as plt
+from sklearn.decomposition import PCA
+from PlotEmbeddings import plot_embeddings
 
 
 def yield_tokens(data_iter, token_field="tokens"):
@@ -102,6 +109,51 @@ def main():
     #   • 0. es reseña negativa y 1. es positiva.
     #   • Están bastante equilibrados, unos 25 unos y 39 ceros. En el dataset completo debería ser aproximadamente 50/50.
 
+    # Train and Evaluate the Model
+    # Initialize the model with appropriate dimensions
+    EMBED_DIM = 300  # the dimension of the vectors matriu de pesos que se aprende durante el entrenamiento
+    OUTPUT_DIM = 1  # the dimension of the labels (binary in this case)
+    # La matriz es W de forma (len vocabulari = 25000, matriu pesos = 300):
+    #
+    #   one-hot (1 × 25000)  @  W (25000 × 300)  =  vector (1 × 300)
+    #
+    #   Como el one-hot tiene un único 1 en la posición del índice (por ejemplo la 8) y
+    #   ceros en el resto, el producto devuelve la fila 8 de W.
+    #   Por eso nn.Embedding no hace la multiplicación: va directamente a esa fila, con el
+    #   mismo resultado y mucho más rápido.
+    #
+    #   Una precisión: el 300 no es la matriz entera. La matriz es (vocab_size × 300), y el 300 es solo una de sus dos dimensiones. Cada fila de W es el vector aprendido de una palabra.
+
+
+    model = SentimentModel(vocab_size=len(vocab), embed_dim=EMBED_DIM, output_dim=OUTPUT_DIM)
+
+    # Initialize the PyTorch Lightning Trainer
+    NUM_EPOCHS = 5  # total number of epochs
+    trainer = pl.Trainer(max_epochs=NUM_EPOCHS)
+
+    # Train the model
+    trainer.fit(model, train_dataloader, valid_dataloader)
+
+    # Evaluate the model on the test dataset
+    trainer.test(model, test_dataloader)
+
+    # TODO: Extract the learned embeddings from the previous trained model
+    # embedding_weights es la tabla de embeddings entrenada, convertida en un array de NumPy. Tiene forma (25000, 300), con una fila por cada palabra del vocabulario.
+    #
+    # La fila i es el vector de 300 números de la palabra con índice i.
+    # Por ejemplo, embedding_weights[8] es el vector de movie.
+    # Son los mismos pesos de la matriz W de antes.
+    # Empezaron con valores aleatorios y el entrenamiento los fue ajustando para clasificar bien el sentimiento.
+    #
+    # Es lo que el modelo "ha aprendido" sobre cada palabra.
+    # Por eso se pasa a PCA y se dibuja: para ver si palabras parecidas, como good y great, quedan cerca.
+    #
+    embedding_weights = model.embedding.weight.detach().cpu().numpy()
+
+    # Reduce dimensionality to 2D using PCA
+    pca = PCA(n_components=2)
+    reduced_embeddings = pca.fit_transform(embedding_weights)
+    plot_embeddings(reduced_embeddings,vocab,400)  # Plot the first 200 words in the vocabulary
 
 
 # Press the green button in the gutter to run the script.
