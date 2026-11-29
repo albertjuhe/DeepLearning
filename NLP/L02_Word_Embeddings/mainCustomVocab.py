@@ -12,6 +12,7 @@ import matplotlib.pyplot as plt
 from sklearn.decomposition import PCA
 from PlotEmbeddings import plot_embeddings
 from GenesimVectors import create_gensim_vectors, find_similar_words
+from ComputeAnalogy import compute_analogy
 
 
 
@@ -163,6 +164,17 @@ def main():
     words = ["movie", "happy", "sad", "actor", "love"]
     for word in words:
         find_similar_words(word_vectors, word, topn=5)
+
+    # The classical, non sentiment-related, analogy: "king" - "man" + "woman" = ?
+    word1, word2, word3 = "king", "man", "woman"
+    result_word, similarity = compute_analogy(word1, word2, word3, word_vectors)
+    print(f"Analogy: {word1} - {word2} + {word3} = {result_word} (similarity: {similarity:.4f})")
+
+    # TODO: A sentiment-related, analogy: "happy" - "positive" + "negative" = ?
+    word1, word2, word3 = "happy", "positive", "negative"
+    result_word, similarity = compute_analogy(word1, word2, word3, word_vectors)
+
+    print(f"Analogy: {word1} - {word2} + {word3} = {result_word} (similarity: {similarity:.4f})")
 
 
 
