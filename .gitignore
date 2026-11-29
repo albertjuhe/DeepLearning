@@ -2,4 +2,5 @@
 .venv311/
 .venv/
 Lab2_Hyperparameters_ray_tuning/__pycache__/
+L02_Word_Embeddings/__pycache__/
 common/__pycache__/
