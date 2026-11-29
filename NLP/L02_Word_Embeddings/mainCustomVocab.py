@@ -11,6 +11,8 @@ import torch
 import matplotlib.pyplot as plt
 from sklearn.decomposition import PCA
 from PlotEmbeddings import plot_embeddings
+from GenesimVectors import create_gensim_vectors, find_similar_words
+
 
 
 def yield_tokens(data_iter, token_field="tokens"):
@@ -153,7 +155,15 @@ def main():
     # Reduce dimensionality to 2D using PCA
     pca = PCA(n_components=2)
     reduced_embeddings = pca.fit_transform(embedding_weights)
-    plot_embeddings(reduced_embeddings,vocab,400)  # Plot the first 200 words in the vocabulary
+    # plot_embeddings(reduced_embeddings,vocab,400)  # Plot the first 200 words in the vocabulary
+
+    # Create KeyedVectors instance
+    word_vectors = create_gensim_vectors(vocab, embedding_weights)
+    # Find similar words to a few selected terms
+    words = ["movie", "happy", "sad", "actor", "love"]
+    for word in words:
+        find_similar_words(word_vectors, word, topn=5)
+
 
 
 # Press the green button in the gutter to run the script.
