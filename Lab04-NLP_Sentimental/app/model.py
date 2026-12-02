@@ -21,5 +21,4 @@ class SentimentAnalysis(nn.Module):
         # TODO complete the forward method. EmbeddingBag layers take `text` and `offsets` as inputs
         embedded = self.embedding(text, offsets)
         # embedded = embedded.permute(0, 2, 1)  # Reshape to (batch_size 64, embed_dim 100, seq_length 300) for pooling
-        pooled = self.pool(embedded).squeeze(-1)  # Max sobre el vector de cada reseña, que es lo que queremos. La forma final es (batch_size, embed_dim)
-        return self.fc(pooled)
+        return self.fc(embedded)
