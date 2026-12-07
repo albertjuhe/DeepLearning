@@ -55,7 +55,7 @@ if __name__ == "__main__":
     NGRAMS = 1  # 2 or 3 will be better but slower.
     BATCH_SIZE = 16
     EMBED_DIM = 32
-    N_EPOCHS = 2  # 5 would be ideal, but slower.
+    N_EPOCHS = 5  # 5 would be ideal, but slower.
 
     # Load the dataset
     yelp_loader = YelpReviewPolarityDatasetLoader(NGRAMS, BATCH_SIZE, device=device)
