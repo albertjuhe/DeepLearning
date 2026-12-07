@@ -10,10 +10,10 @@ def main():
     # and 5 samples per batch
     BATCH_SIZE = 5
     # and 128 neurons
-    HIDDEN_SIZE = 128
+    HIDDEN_SIZE = 256
 
     # Bidirectional RNN TODO
-    bi_rnn = nn.RNN(NUM_FEATS, HIDDEN_SIZE, num_layers=3, bidirectional=True, batch_first=True)
+    bi_rnn = nn.RNN(NUM_FEATS, HIDDEN_SIZE, num_layers=4, bidirectional=True, batch_first=True)
     xt_bf = torch.randn( BATCH_SIZE, SEQ_LEN, NUM_FEATS)
     # forward xt_bf
     bi_ht, bi_state = bi_rnn(xt_bf)

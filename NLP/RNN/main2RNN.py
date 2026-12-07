@@ -9,7 +9,7 @@ def main():
     # and 5 samples per batch
     BATCH_SIZE = 5
     # and 128 neurons
-    HIDDEN_SIZE = 128
+    HIDDEN_SIZE = 256
 
     # 2 Layer RNN
     rnn2 = nn.RNN(NUM_FEATS, HIDDEN_SIZE, num_layers=2)
