@@ -41,3 +41,4 @@ class TablasEmbeddings(nn.Module):
         vec_ficha = vec_ficha * existe_ficha.unsqueeze(-1)
 
         return vec_terreno, vec_ficha
+

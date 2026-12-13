@@ -14,16 +14,9 @@ def coordenadas():
 
     return coords_qr
 
-
-def main():
-    print("Start embedind")
+def calculoEmbedingTerrenoFicha():
     DIMENSION_EMBEDING = 4
     tablaEmbeddings = TablasEmbeddings(DIMENSION_EMBEDING)
-
-    # Con 2x2 hexágonos - coordenadas
-    coords_qr = coordenadas()
-
-    # embedings terreno
     id_terreno = torch.tensor([0, 1, 2, 1], dtype=torch.long)  # hex 0: llanura, hex 1: montaña
 
     # ficha
@@ -41,6 +34,17 @@ def main():
         [1, 1, 1]
     ]
     )
+    v_terreno, v_ficha = tablaEmbeddings(id_terreno, ids_ficha, existe_ficha)
+    resume_ficha = v_ficha.sum(dim=1)
+
+    return v_terreno, resume_ficha
+
+def main():
+    # Con 2x2 hexágonos - coordenadas
+    coords_qr = coordenadas()
+
+    # terreno y ficha embedding
+    v_terreno, resume_ficha = calculoEmbedingTerrenoFicha()
 
     # 1 valor por cada uno de los 4 hexágonos -> shape (4,)
     # 1 propio, -1 enemigo, 0 neutral
@@ -54,23 +58,18 @@ def main():
         [0.0, 0.0, 1.0, 0.0, 0.0, 1.0, 1.0],  # hex 3: aeródromo + puente + carretera
     ], dtype=torch.float32)
 
-    v_terreno, v_ficha = tablaEmbeddings(id_terreno,ids_ficha,existe_ficha)
-
-    # print(v_ficha[0])
-    resume_ficha = v_ficha.sum(dim=1)
-    # print(resume_ficha[0])
-
     print("coords_raw", coords_qr.shape)
     print("v_terreno", v_terreno.shape)
     print("resume_ficha", resume_ficha.shape)
     print("bando_hex", bando_hex.unsqueeze(-1).shape)
     print("flags_hex", flags_hex.shape)
 
+    # construimos el vector de un hexagono
     x_hex = torch.cat(
         [coords_qr, v_terreno, resume_ficha, bando_hex.unsqueeze(-1), flags_hex],
         dim=1
     )
-    print(x_hex)
+    print(x_hex.shape)
 
 
 if __name__ == "__main__":
