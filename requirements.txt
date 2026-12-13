@@ -5,3 +5,4 @@ pandas
 pillow
 ray[tune]
 kagglehub
+flask
