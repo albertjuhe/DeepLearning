@@ -73,15 +73,23 @@ def main():
     print(x_hex.shape)
 
     battle_model = BattleModeloBatalla(18,32, 10)
+
+    peso_antes = battle_model.mlp[0].weight.detach().clone()
     out = battle_model(x_hex)
 
+    optimizer = torch.optim.Adam(battle_model.parameters(), lr=1e-3)
     labels = torch.randint(low=0, high=10, size=(4,), dtype=torch.long)
     loss_function = battle_model.criterion
     loss = loss_function(out, labels)
     battle_model.zero_grad()
     loss.backward()
+    optimizer.step()
+    peso_despues = battle_model.mlp[0].weight.detach()
 
     print("Forma de salida:", out.shape)
+    print("Loss:           ", loss.item())
+    print("¿Cambiaron los pesos?:", not torch.equal(peso_antes, peso_despues))
+    print("Diferencia máxima:   ", (peso_despues - peso_antes).abs().max().item())
 
 
 if __name__ == "__main__":
