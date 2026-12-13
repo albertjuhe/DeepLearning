@@ -1,5 +1,6 @@
 import torch.nn as nn
 from modelo_base import TablasEmbeddings
+from modeloBatallas import BattleModeloBatalla
 import torch
 
 
@@ -70,6 +71,17 @@ def main():
         dim=1
     )
     print(x_hex.shape)
+
+    battle_model = BattleModeloBatalla(18,32, 10)
+    out = battle_model(x_hex)
+
+    labels = torch.randint(low=0, high=10, size=(4,), dtype=torch.long)
+    loss_function = battle_model.criterion
+    loss = loss_function(out, labels)
+    battle_model.zero_grad()
+    loss.backward()
+
+    print("Forma de salida:", out.shape)
 
 
 if __name__ == "__main__":

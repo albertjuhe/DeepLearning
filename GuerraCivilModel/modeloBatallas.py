@@ -1,11 +1,11 @@
 import torch.nn as nn
 import torch
-from torch.testing._internal.distributed.rpc.examples.parameter_server_test import out_features
 
 
-class BattleModeloBatall(torch.nn.Module):
+class BattleModeloBatalla(torch.nn.Module):
     def __init__(self, input_layers, out_features, output_classes):
-        super(BattleModeloBatall, self).__init__()
+        super(BattleModeloBatalla, self).__init__()
+        self.criterion =  nn.NLLLoss()
         self.mlp = nn.Sequential(
             nn.Linear(input_layers, out_features=out_features),
             nn.ReLU(),
