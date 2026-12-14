@@ -19,9 +19,12 @@ def main():
     for epoch in range(1,6):
         loss_acc = 0
         optimizer.zero_grad()  # 1. Limpiar gradientes anteriores
-        for data_x, objetivo in zip(dataset_x, dataset_y):
-            out = battle_model(data_x)  # 2. Forward: (4, 18) -> (4, 10)
-            loss = loss_function(out, objetivo)  # 3. Calcular pérdida
+        orden = torch.randperm(len(dataset_x)).tolist()
+        for idx in orden:
+            x_estado = dataset_x[idx]
+            y_estado = dataset_y[idx]
+            out = battle_model(x_estado)  # 2. Forward: (4, 18) -> (4, 10)
+            loss = loss_function(out, y_estado)  # 3. Calcular pérdida
             loss.backward()  # 4. Calcular gradientes
             optimizer.step()  # 5. Actualizar pesos
             loss_acc += loss.item()

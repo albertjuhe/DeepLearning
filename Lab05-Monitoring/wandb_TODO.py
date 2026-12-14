@@ -24,6 +24,7 @@ class WandbLogger(Logger):
         wandb.run.name = f'{task}-{datetime.now().strftime("%Y%m%d-%H%M%S")}'
 
         # TODO: Log weights and gradients to wandb. Doc: https://docs.wandb.ai/ref/python/watch
+        wandb.watch(model, log="all", log_freq=100)
 
 
     def log_reconstruction_training(
@@ -36,12 +37,16 @@ class WandbLogger(Logger):
     ):
 
         # TODO: Log train reconstruction loss to wandb
-
-
         # TODO: Log validation reconstruction loss to wandb
-
-
         # TODO: Log a batch of reconstructed images from the validation set
+
+        metrics = {"reconstruction_loss": train_loss_avg, "reconstruction_val_loss": val_loss_avg}
+        if reconstruction_grid is not None:
+            pixels = ((reconstruction_grid + 1) * 127.5).clamp(0, 255).to(torch.uint8)
+            metrics["Reconstruction/val_images"] = wandb.Image(pixels)
+
+        wandb.log(metrics, step=epoch, commit=True)
+
 
 
         pass
@@ -61,18 +66,24 @@ class WandbLogger(Logger):
 
         # TODO: Log validation loss to wandb
         #  Tip: use the tag 'Classification/val_loss'
+        metrics = {"Classification/val_loss": val_loss_avg}
 
 
         # TODO: Log validation accuracy to wandb
         #  Tip: use the tag 'Classification/val_acc'
+        metrics["Classification/val_acc"] = val_acc_avg
 
 
         # TODO: Log training loss to wandb
         #  Tip: use the tag 'Classification/train_loss'
+        metrics["Classification/train_loss"] = train_loss_avg
 
 
         # TODO: Log train accuracy to wandb
         #  Tip: use the tag 'Classification/train_acc'
+        metrics["Classification/train_acc"] = train_acc_avg
+
+        wandb.log(metrics, step=epoch, commit=True)
 
 
         pass
@@ -104,6 +115,7 @@ class WandbLogger(Logger):
         embeddings = pd.concat(list_dfs, ignore_index=True)
 
         # TODO: Log latent representations (embeddings)
+        wandb.log({"embeddings": wandb.Table(dataframe=embeddings)})
 
 
     def log_model_graph(

@@ -55,7 +55,7 @@ def main():
         idx2char=idx2char,
     )
     # entrenat
-    print(gen_text(model, 'Monica was ', char2idx, idx2char))
+    print(gen_text(model, 'Professor', char2idx, idx2char))
 
 
 

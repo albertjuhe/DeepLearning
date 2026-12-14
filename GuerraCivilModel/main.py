@@ -18,8 +18,8 @@ def coordenadas():
 def calculoEmbedingTerrenoFicha():
     DIMENSION_EMBEDING = 4
     tablaEmbeddings = TablasEmbeddings(DIMENSION_EMBEDING)
-    id_terreno = torch.tensor([0, 1, 2, 1], dtype=torch.long)  # hex 0: llanura, hex 1: montaña
 
+    id_terreno = torch.tensor([0, 1, 2, 1], dtype=torch.long)  # hex 0: llanura, hex 1: montaña
     # ficha
     ids_ficha = torch.tensor([
         [1, 13, 13],  # hex 0: Columna (1) + 2 vacíos
