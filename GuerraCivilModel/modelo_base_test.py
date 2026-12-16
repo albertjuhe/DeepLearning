@@ -14,7 +14,9 @@ def test_tablas_embeddings():
         [10, 13, 13],  # Crucero (10) + 2 vacíos (13)
     ], dtype=torch.long)
 
-    vec_terreno, vec_ficha = tablas(id_terreno, ids_ficha)
+    existe_ficha = (ids_ficha != 13).float()
+
+    vec_terreno, vec_ficha = tablas(id_terreno, ids_ficha, existe_ficha)
 
     # 1. Comprobar formas
     assert vec_terreno.shape == (4, 4)

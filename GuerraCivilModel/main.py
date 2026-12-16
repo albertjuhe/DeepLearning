@@ -40,6 +40,9 @@ def calculoEmbedingTerrenoFicha():
 
     return v_terreno, resume_ficha
 
+def globalVector():
+
+
 def main():
     # Con 2x2 hexágonos - coordenadas
     coords_qr = coordenadas()
@@ -49,7 +52,7 @@ def main():
 
     # 1 valor por cada uno de los 4 hexágonos -> shape (4,)
     # 1 propio, -1 enemigo, 0 neutral
-    bando_hex = torch.tensor([1.0, 1.0, 1.0, -1.0], dtype=torch.float32)
+    bando_hex = torch.tensor([1.0, 1.0, 0.0, -1.0], dtype=torch.float32)
 
     #  4 hexágonos x 7 flags (1.0 = activo, 0.0 = inactivo) -> shape (4, 7)
     flags_hex = torch.tensor([
