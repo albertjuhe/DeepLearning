@@ -9,24 +9,25 @@ def main():
     # Posem la informacion geenral per crear el s embedings
     tensorsWarGame = TensorsWarGame(dataset[0].vocab_ficha, dataset[0].vocab_terreno)
 
+    ## Start Vectores de entrenamiento
     coord_qr = tensorsWarGame.tensorCoordNormalize(dataset[0].coord_qr_norm)
 
-    v_terreno, resume_ficha = tensorsWarGame.tensorTerrenoFicha(dataset[0].id_terreno,paso.ids_ficha,paso.existe_ficha)
+    v_terreno, resume_ficha_cada_casilla = tensorsWarGame.tensorTerrenoFicha(dataset[0].id_terreno,paso.ids_ficha,paso.existe_ficha)
 
-    bando_hex = tensorsWarGame.tensorBandoEnCadaCasilla(paso.bando_hex)
+    bando_por_casilla = tensorsWarGame.tensorBandoEnCadaCasilla(paso.bando_hex)
 
-    flags_hex = tensorsWarGame.tensorElementosQueHayEnCadaCasilla(paso.flags_hex)
-
+    elementos_en_cada_casilla = tensorsWarGame.tensorElementosQueHayEnCadaCasilla(paso.flags_hex)
+    # End vecores de entrenamiento
 
     print("Definicion de coordenadas normalizadas:",coord_qr.shape)
     print("Definicion de tipo de terreno de cada casilla:",v_terreno.shape)
-    print("Fichas en cada casilla 91 casillas, en cada casilla hasta 5 unidades:",flags_hex.shape)
-    print("Que bando hay en cada casilla (-1,0,1):",bando_hex.shape)
-    print("Elementos en cada casilla (ciudad, puente, rio,...):",resume_ficha.shape)
+    print("Fichas en cada casilla 91 casillas, en cada casilla hasta 5 unidades:",resume_ficha_cada_casilla.shape)
+    print("Que bando hay en cada casilla (-1,0,1):",bando_por_casilla.shape)
+    print("Elementos en cada casilla (ciudad, puente, rio,...):",elementos_en_cada_casilla.shape)
 
     # construimos el vector de una tirada
     paso = torch.cat(
-        [coord_qr, v_terreno, resume_ficha, bando_hex, flags_hex],
+        [coord_qr, v_terreno, resume_ficha_cada_casilla, bando_por_casilla, elementos_en_cada_casilla],
         dim=1
     )
 
