@@ -37,6 +37,7 @@ class PlayData():
 
     def __init__(self, cabecera, pasos):
         self.coord_qr = cabecera["celdas_qr"]
+        self.coord_qr_norm = cabecera["estatico"]["coords_qr"]
         self.id_terreno = cabecera["estatico"]["id_terreno"]
         self.fichas_por_hex = cabecera["fichas_por_hex"]
         self.hex_count = cabecera["hexagonos"]
@@ -44,6 +45,7 @@ class PlayData():
         self.id_vacio = self.vocab_ficha.index("Vacío")
         self.ciudades = cabecera["ciudades_reto"]
         self.rondas = cabecera["rondas_reto"]
+        self.vocab_terreno = cabecera["vocabulario_terreno"]
         self.pasos = [Paso(p, self) for p in pasos]
 
 

@@ -19,7 +19,7 @@ MODEL = None
 NGRAMS = None
 
 # If `entrypoint` is not defined in app.yaml, App Engine will look for an app
-# called `app` in `main.py`.
+# called `app` in `main_tes.py`.
 app = Flask(__name__)
 
 # The code in this function will be executed before we recieve any request

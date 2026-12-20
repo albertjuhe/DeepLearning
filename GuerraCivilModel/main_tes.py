@@ -40,8 +40,6 @@ def calculoEmbedingTerrenoFicha():
 
     return v_terreno, resume_ficha
 
-def globalVector():
-
 
 def main():
     # Con 2x2 hexágonos - coordenadas
