@@ -6,10 +6,10 @@ import torch
 
 class TensorsWarGame():
 
-    def __init__(self, tipo_ficha, tipo_terreno, dim_emb):
+    def __init__(self, tipo_ficha, tipo_terreno):
         self.tipo_ficha = tipo_ficha
         self.tipo_terreno = tipo_terreno
-        self.embeddingsFichaTerreno = EmbeddingsFichaTerreno(tipo_ficha, tipo_terreno, dim_emb)
+        self.embeddingsFichaTerreno = EmbeddingsFichaTerreno(tipo_ficha, tipo_terreno)
 
     def tensorCoordNormalize(self,coord_qr):
         coords_raw = torch.tensor(coord_qr, dtype=torch.float32)
@@ -22,8 +22,16 @@ class TensorsWarGame():
             torch.tensor(ids_ficha, dtype=torch.long),
             torch.tensor(existe_ficha)
         )
+        resume_ficha = v_ficha.sum(dim=1)  # comprimeix les 5 fitxes en una
 
-        return v_terreno, v_ficha
+        return v_terreno, resume_ficha
+
+    def tensorBandoEnCadaCasilla(self, bandos_casillas):
+        return torch.tensor(bandos_casillas, dtype=torch.float32).unsqueeze(-1)
+
+    def tensorElementosQueHayEnCadaCasilla(self,elementos_que_hay_en_casilla):
+        return torch.tensor(elementos_que_hay_en_casilla, dtype=torch.float32)
+
 
 
 
